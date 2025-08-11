@@ -1,0 +1,641 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+:root {
+    --cor-menu: #080808;
+    --cta: #14AE5C;
+    --cor-fundo: #010000;
+    --cor-footer: #040404;
+    --cor-especificacoes: #1E1D1D;
+    --cor-texto: #FFFDFD;
+    --fonte: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    font-family: var(--fonte);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cor-menu);
+    color: var(--cor-texto);
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    width: 100%;
+    height: 80px;
+    padding: 0 5%;
+    background-color: var(--cor-menu);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+
+    .logo {
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cor-texto);
+        }
+    }
+
+    .menu {
+        display: flex;
+        align-items: center;
+
+    ul {
+        display: flex;
+        gap: 30px;
+
+        li {
+            a {
+                color: var(--cor-texto);
+                font-weight: 500;
+                font-size: 0.9rem;
+                transition: color 0.3s;
+
+                &:hover {
+                    color: var(--cta);
+                }
+            }
+        }
+    }
+}
+
+    .btn-menu {
+        background: var(--cta);
+        color: #fff;
+        padding: 10px 25px;
+        border-radius: 5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        display: inline-block;
+
+        &:hover {
+            background-color: #0f8a48;
+        }
+    }
+}
+/* Menu mobile (checkbox hack) */
+.menu-icon {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+/* Seção da Hero */
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-top: 80px;
+
+    .video-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+    }
+
+    .hero-content {
+        max-width: 800px;
+        padding: 0 20px;
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+    }
+}
+
+/* Botões */
+.btn-hero,
+.btn-video,
+.btn-reportagem {
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: background-color 0.3s, color 0.3s;
+    display: inline-block;
+
+    &.btn-hero,
+    &.btn-video {
+        background-color: var(--cta);
+        color: white;
+
+        &:hover {
+            background-color: #0e8a4a;
+        }
+    }
+
+    &.btn-reportagem {
+        background: transparent;
+        color: var(--cor-texto);
+        border: 1px solid var(--cor-texto);
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    }
+}
+
+/* Features Section */
+.features {
+    padding: 100px 0;
+    background-color: var(--cor-fundo);
+
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    p {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+
+    .features-highlights {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+    }
+
+    .video-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+/* Container global */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+/* Especificações */
+.specs {
+    width: 100%;
+    padding: 100px 0;
+    background-color: var(--cor-especificacoes);
+
+    .specs-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 10px;
+        max-width: 800px;
+        margin: auto;
+        text-align: center;
+
+        img {
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+    }
+}
+
+/* Seção de Depoimentos */
+.testimonials {
+    width: 100%;
+    padding: 100px 0;
+    background-image: url('../img/fundo.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+    }
+
+    .testimonial-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        gap: 50px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .testimonial-text,
+    .testimonial-highlight {
+        flex: 1;
+    }
+
+    .testimonial-text {
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        blockquote {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        cite {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+    }
+
+    .testimonial-image {
+        img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+        }
+    }
+
+    .stars {
+        font-size: 2rem;
+        color: gold;
+        margin-bottom: 10px;
+    }
+
+    .testimonial-highlight {
+        strong {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+    }
+}
+
+/* Seção de Cards */
+.cards-section {
+    padding: 80px 0;
+    background-color: var(--cor-fundo);
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2px;
+        margin-top: 40px;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--cor-texto);
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+    }
+}
+/* Seção de Contato */
+/* Seção de Contato */
+#secao4 {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  padding: 40px 20px;
+  font-family: var(--fonte);
+
+  .container-contato {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+
+    /* Texto */
+    .texto-contato {
+      flex: 1;
+      min-width: 320px;
+
+      h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-top: 10px;
+      }
+
+      p {
+        font-size: 1rem;
+        margin: 10px 0;
+        line-height: 1.5;
+      }
+
+      .emoji {
+        margin-right: 8px;
+      }
+    }
+
+    /* Formulário */
+    .form-contato {
+      background-color: var(--cor-texto);
+      color: var(--cor-fundo);
+      padding: 30px;
+      border-radius: 10px;
+      flex: 1;
+      min-width: 320px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      label {
+        font-weight: bold;
+      }
+
+      input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      button {
+        background-color: var(--cta);
+        color: var(--cor-texto);
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+        padding: 12px;
+        transition: background-color 0.3s;
+
+        &:hover {
+          background-color: #0e8a4a;
+        }
+      }
+    }
+  }
+}
+
+/* Créditos */
+.creditos {
+  background-color: var(--cor-footer);
+  padding: 20px 0;
+  width: 100%;
+  text-align: center;
+}
+
+
+/* Adicione isso no final do arquivo CSS, mantendo todo o conteúdo existente */
+
+@media (max-width: 768px) {
+    /* Ajustes gerais */
+    body {
+        font-size: 14px;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    /* Header - Menu Mobile */
+    header {
+        height: 60px;
+        padding: 0 15px;
+    }
+    
+    .logo h1 {
+        font-size: 1.3rem;
+    }
+    
+    .menu {
+        position: relative;
+    }
+    
+    .menu ul {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 60px);
+        background-color: var(--cor-menu);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: left 0.3s ease;
+        z-index: 999;
+    }
+    
+    #menu-toggle:checked ~ ul {
+        left: 0;
+    }
+    
+    .menu-icon {
+        display: block;
+        z-index: 1000;
+    }
+    
+    .btn-menu {
+        display: none;
+    }
+    
+    /* Hero Section */
+    .hero {
+        margin-top: 60px;
+        height: 90vh;
+    }
+    
+    .hero .hero-content h1 {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+    }
+    
+    .hero .hero-content p {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+    
+    .btn-hero {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+    
+    /* Features Section */
+    .features {
+        padding: 50px 0;
+    }
+    
+    .features h2 {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+    }
+    
+    .features-highlights {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+    }
+    
+    .video-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn-video, .btn-reportagem {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+    
+    /* Video Section */
+    .video-section {
+        height: 300px;
+    }
+    
+    /* Cards Section */
+    .cards-section {
+        padding: 50px 0;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .card h3 {
+        font-size: 1.3rem;
+    }
+    
+    /* Testimonials Section */
+    .testimonials {
+        padding: 50px 0;
+    }
+    
+    .testimonial-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .testimonial-text h2 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+    
+    .testimonial-text blockquote {
+        font-size: 1.1rem;
+    }
+    
+    .testimonial-image img {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .stars {
+        font-size: 1.5rem;
+    }
+    
+    /* Contact Section */
+    #secao4 {
+        padding: 30px 15px;
+    }
+    
+    .container-contato {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .texto-contato, .form-contato {
+        min-width: 100%;
+    }
+    
+    .texto-contato h2 {
+        font-size: 1.5rem;
+    }
+    
+    .texto-contato h3 {
+        font-size: 1.1rem;
+    }
+    
+    /* Footer */
+    .creditos p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Adicione esta media query para telas entre 769px e 1024px */
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Ajustes para tablets em modo paisagem */
+    .hero .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    .hero .hero-content p {
+        font-size: 1.3rem;
+    }
+    
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .testimonial-content {
+        flex-wrap: wrap;
+    }
+    
+    .testimonial-text, .testimonial-highlight {
+        flex: 100%;
+    }
+}
